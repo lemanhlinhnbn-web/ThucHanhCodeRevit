@@ -50,11 +50,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="0212-1.cs" />
+    <Compile Include="0212-2.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Content Include="PNG\screenshot_1796201436.png" />
+    <Content Include="PNG\1796202593829_396888791114717474_8814649933816215539_dbf1f3b671f7abb65f277fe5c7684d3f.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
