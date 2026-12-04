@@ -1,0 +1,50 @@
+﻿
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+using Autodesk.Revit.DB;
+using Autodesk.Revit.UI;
+using Autodesk.Revit.Attributes;
+using System.Windows.Forms;
+
+namespace ThucHanhCodeRevit
+{
+    [Transaction(TransactionMode.Manual)]
+    public class _0412_3 : IExternalCommand
+    {
+        public Result Execute(
+            ExternalCommandData commandData,
+            ref string message,
+            ElementSet elements)
+        {
+            UIDocument uidoc = commandData.Application.ActiveUIDocument;
+            ICollection<ElementId> ids = uidoc.Selection.GetElementIds();
+            Document doc = uidoc.Document;
+
+            Transaction trans = new Transaction(doc);
+            trans.Start("Delete element");
+
+            List<ElementId> deletedTotal = new List<ElementId>();
+
+            foreach (ElementId elemId in ids)
+            {
+                ICollection<ElementId> deletedItems = doc.Delete(elemId);
+
+                foreach (ElementId id in deletedItems)
+                {
+                    deletedTotal.Add(id);
+                }
+            }
+
+            trans.Commit();
+
+            MessageBox.Show("Bạn đã xóa " + deletedTotal.Count +
+                " đối tượng, bao gồm cả đối tượng invisible");
+
+            return Result.Succeeded;
+        }
+    }
+}
